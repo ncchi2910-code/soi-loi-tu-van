@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soi Lỗi Tư Vấn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1B4332;
+    --teal:#2D6A4F;
+    --teal-light:#52B788;
+    --red:#BC4749;
+    --cream:#FAEDCD;
+    --paper:#FBF8F1;
+    --ink:#1B2820;
+    --muted:#6C757D;
+    --line:#E3DCC9;
+    --gold:#D4A53D;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -200px, #F0E8D0 0%, transparent 60%),
+      linear-gradient(180deg, var(--paper) 0%, #F5EFE0 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 { font-family: 'Bitter', Georgia, serif; font-weight: 700; }
+
+  .app { max-width: 720px; margin: 0 auto; padding: 28px 18px 80px; }
+  @media (max-width: 480px) {
+    .app { padding: 18px 14px 60px; }
+  }
+
+  /* ============ INTRO ============ */
+  .intro-hero { text-align: center; padding: 18px 4px 8px; }
+  .intro-eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .intro-title {
+    font-size: 44px;
+    line-height: 1.05;
+    color: var(--navy);
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+  }
+  @media (max-width: 480px) { .intro-title { font-size: 34px; } }
+  .intro-tagline {
+    font-style: italic;
+    color: var(--ink);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.5;
+  }
+  .rules-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 0 0 22px;
+    box-shadow: 0 2px 6px rgba(27,40,32,0.04);
+  }
+  .rules-box h3 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--navy);
+  }
+  .rules-box ul {
+    margin: 0;
+    padding-left: 18px;
+    list-style: none;
+  }
+  .rules-box li {
+    margin-bottom: 7px;
+    line-height: 1.5;
+    font-size: 15px;
+    position: relative;
+    padding-left: 6px;
+  }
+  .rules-box li:last-child { margin-bottom: 0; }
+  .rules-box li::before {
+    content: '▸';
+    color: var(--gold);
+    position: absolute;
+    left: -14px;
+    top: 0;
+  }
+  .rules-box .plus { color: var(--teal); font-weight: 700; }
+  .rules-box .minus { color: var(--red); font-weight: 700; }
+
+  .name-input-wrap { margin-bottom: 18px; }
+  .name-input-wrap label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .name-input {
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 17px;
+    font-family: 'Barlow', sans-serif;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .name-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
+  }
+  .name-input::placeholder { color: #B5B0A0; }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--paper);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s, transform .08s;
+    letter-spacing: .3px;
+  }
+  .btn-primary:hover:not(:disabled) { background: #143025; }
+  .btn-primary:active:not(:disabled) { transform: translateY(1px); }
+  .btn-primary:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    background: var(--muted);
+  }
+
+  /* ============ ROUND ============ */
+  .round-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background .25s;
+  }
+  .dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,165,61,0.22);
+  }
+  .dot.done { background: var(--teal); }
+  .score-pill {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .3px;
+    white-space: nowrap;
+  }
+
+  .industry-tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .round-title {
+    font-size: 26px;
+    color: var(--navy);
+    margin: 0 0 18px;
+    line-height: 1.2;
+  }
+  @media (max-width: 480px) { .round-title { font-size: 22px; } }
+
+  .advice-box {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 22px 22px 20px;
+    border-radius: 14px;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(27,67,50,0.20);
+    font-family: 'Bitter', Georgia, serif;
+    font-weight: 500;
+  }
+  .advice-box .quote-mark {
+    font-size: 70px;
+    position: absolute;
+    top: -6px;
+    left: 12px;
+    color: var(--gold);
+    opacity: .55;
+    line-height: 1;
+    font-style: normal;
+  }
+  .advice-label {
+    position: absolute;
+    top: -11px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-style: normal;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .advice-body { padding-left: 4px; }
+
+  .instruction {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+    user-select: none;
+  }
+  .option:hover:not(.locked) {
+    border-color: var(--teal);
+  }
+  .option.selected {
+    border-color: var(--teal);
+    background: #F0F7F2;
+  }
+  .option.locked { cursor: default; }
+
+  .checkbox {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 1.5px solid #B5B0A0;
+    border-radius: 5px;
+    background: #fff;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+  }
+  .option.selected .checkbox {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .checkbox-tick {
+    width: 6px;
+    height: 11px;
+    border: solid #fff;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+    opacity: 0;
+  }
+  .option.selected .checkbox-tick { opacity: 1; }
+
+  .option-body { flex: 1; min-width: 0; }
+  .option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .option-text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.45;
+    min-width: 0;
+  }
+
+  /* Reveal states */
+  .option.reveal-correct {
+    background: #E8F5EC;
+    border-color: var(--teal);
+  }
+  .option.reveal-correct .checkbox {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .option.reveal-correct .checkbox-tick { opacity: 1; }
+
+  .option.reveal-wrong {
+    background: #FBECEC;
+    border-color: var(--red);
+  }
+  .option.reveal-wrong .checkbox {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .option.reveal-wrong .checkbox-tick { opacity: 1; }
+
+  .option.reveal-missed {
+    background: #FFF8E8;
+    border: 1.5px dashed var(--gold);
+  }
+  .option.reveal-missed .checkbox {
+    background: #fff;
+    border-color: var(--gold);
+    border-style: dashed;
+  }
+
+  .option.reveal-neutral {
+    background: #FAFAF6;
+    border-color: var(--line);
+    opacity: .75;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .tag-plus { background: var(--teal); color: #fff; }
+  .tag-minus { background: var(--red); color: #fff; }
+  .tag-missed { background: var(--gold); color: var(--ink); }
+
+  .explanation {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(27,40,32,0.08);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .explanation b { color: var(--navy); font-weight: 700; }
+
+  .submit-wrap { margin-top: 18px; }
+
+  .round-summary {
+    background: var(--cream);
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin: 18px 0;
+    text-align: center;
+    border: 1px solid #ECDFB5;
+  }
+  .round-summary-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .round-summary-deltas {
+    font-family: 'Bitter', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .round-summary-deltas .pos { color: var(--teal); }
+  .round-summary-deltas .neg { color: var(--red); }
+  .round-summary-deltas .sep { color: var(--muted); margin: 0 8px; font-weight: 400; }
+  .round-summary-net {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ============ RESULT ============ */
+  .result-wrap { padding-top: 8px; }
+  .result-card {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 32px 24px 28px;
+    box-shadow: 0 10px 36px rgba(27,40,32,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+  }
+  .result-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    text-align: center;
+  }
+  .result-game-name {
+    font-size: 19px;
+    font-family: 'Bitter', serif;
+    color: var(--navy);
+    text-align: center;
+    margin: 4px 0 22px;
+    font-weight: 700;
+  }
+  .result-player {
+    text-align: center;
+    font-size: 32px;
+    font-family: 'Bitter', serif;
+    color: var(--ink);
+    margin: 0 0 4px;
+    font-weight: 700;
+    line-height: 1.15;
+    word-break: break-word;
+  }
+  @media (max-width: 480px) { .result-player { font-size: 26px; } }
+  .result-date {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .result-score {
+    text-align: center;
+    margin: 18px 0 8px;
+    padding: 18px 0 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .score-big {
+    font-family: 'Bitter', serif;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--navy);
+    letter-spacing: -1px;
+  }
+  @media (max-width: 480px) { .score-big { font-size: 64px; } }
+  .score-meta {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 8px;
+    letter-spacing: .2px;
+  }
+  .score-meta .pct {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .score-comment {
+    font-style: italic;
+    font-size: 16px;
+    text-align: center;
+    margin: 18px 4px;
+    color: var(--ink);
+    line-height: 1.5;
+    font-family: 'Bitter', serif;
+    font-weight: 500;
+  }
+  .breakdown { margin: 16px 0 4px; }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-label .num {
+    color: var(--gold);
+    font-weight: 700;
+    font-family: 'Bitter', serif;
+    margin-right: 6px;
+  }
+  .breakdown-label .industry {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .breakdown-delta {
+    font-family: 'Bitter', serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .breakdown-delta.pos { color: var(--teal); }
+  .breakdown-delta.neg { color: var(--red); }
+  .breakdown-delta.zero { color: var(--muted); }
+
+  .result-footer {
+    text-align: center;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .capture-cta {
+    text-align: center;
+    margin: 22px 0 18px;
+    padding: 14px 18px;
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    transition: background .15s, color .15s;
+  }
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  /* Animation */
+  .fade-in { animation: fadeIn .4s ease-out both; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Util */
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useMemo } = React;
+
+const PT_CORRECT = 10;
+const PT_WRONG = -7;
+
+const SCENARIOS = [
+  {
+    industry: "DỆT MAY",
+    title: "Tình huống 1 — DN dệt nhuộm",
+    advice: "Khách hàng là DN dệt nhuộm 600 lao động, xuất 70% sang EU. Tư vấn viên đề xuất: ưu tiên số 1 là lắp điện mặt trời áp mái để giảm Phạm vi 2 và 'xanh hóa thương hiệu'; song song làm báo cáo phát thải toàn vòng đời sản phẩm để chủ động trước CBAM; chứng nhận ISO 14001 là đủ để buyer EU yên tâm.",
+    options: [
+      { t: "Ưu tiên điện mặt trời TRƯỚC khi xử lý nước thải & hóa chất nhuộm — sai thứ tự trọng yếu của ngành dệt", correct: true,  e: "Trọng yếu số 1 của dệt nhuộm là <b>nước + hóa chất khâu nhuộm</b> (REACH cấm azo, kim loại nặng, PFAS). Điện mặt trời giảm Phạm vi 2 — quan trọng nhưng không phải nút thắt khiến buyer EU từ chối." },
+      { t: "Báo cáo phát thải toàn vòng đời sản phẩm khi buyer chỉ đang yêu cầu Phạm vi 1+2", correct: true,  e: "Tư vấn vượt yêu cầu (over-scoping) gây tốn nguồn lực DNVVN. Phạm vi 3 vòng đời chỉ làm khi buyer thật sự đòi — hiện chưa." },
+      { t: "Coi ISO 14001 là đủ để buyer EU yên tâm", correct: true,  e: "ISO 14001 là hệ thống quản lý môi trường chung — buyer dệt may EU cần chuẩn <b>cụ thể của ngành</b> (Higg Index, ZDHC cho hóa chất). Nhầm chứng nhận chung với chứng nhận ngành." },
+      { t: "Không đề cập CBAM trong khi dệt may đã bị áp CBAM trực tiếp từ 2026", correct: false, e: "Đây là <b>bẫy</b>. Dệt may KHÔNG nằm trong 6 nhóm CBAM hiện tại (thép, xi măng, nhôm, phân bón, điện, hydro). Tư vấn viên nhắc CBAM ở mức 'chủ động trước' là hợp lý — không phải lỗi." },
+      { t: "Không nhắc tới lao động & điều kiện làm việc — vốn là trọng yếu xã hội buyer EU audit gắt", correct: true,  e: "Buyer EU audit lao động dệt may rất chặt (giờ làm, an toàn, lương đủ sống). Bỏ qua trục S là thiếu sót trọng yếu nghiêm trọng." },
+      { t: "Không lập báo cáo theo chuẩn GRI", correct: false, e: "Đây là <b>nhiễu</b>. GRI là khung báo cáo, không phải vấn đề trọng yếu của tình huống này. Thêm GRI lúc này là over-engineering, không phải lỗi của bản tư vấn." }
+    ]
+  },
+  {
+    industry: "CÀ PHÊ XUẤT KHẨU",
+    title: "Tình huống 2 — DN xuất khẩu cà phê",
+    advice: "DN xuất khẩu cà phê, thu mua từ ~800 nông hộ Tây Nguyên. Tư vấn viên đề xuất: tập trung kiểm kê carbon footprint nhà máy chế biến và mua tín chỉ carbon để trung hòa; làm chứng nhận hữu cơ để bán giá cao hơn; vấn đề EUDR thì 'còn thời gian, EU đã lùi hạn rồi'.",
+    options: [
+      { t: "Tập trung carbon footprint nhà máy khi rủi ro lớn nhất là EUDR ở 800 nông hộ đầu nguồn", correct: true,  e: "Trọng yếu cà phê nằm ở <b>đầu nguồn — truy xuất EUDR tới từng nông hộ</b>, không phải carbon nhà máy chế biến. Sai vị trí trọng yếu trong chuỗi." },
+      { t: "Coi nhẹ EUDR vì 'EU đã lùi hạn' — sai về timing chính sách", correct: true,  e: "EUDR chỉ <b>lùi</b> chứ không bỏ: DN lớn áp dụng 30/12/2025, nhỏ 30/6/2026. Truy xuất 800 nông hộ cần 12-18 tháng chuẩn bị — 'còn thời gian' là tư vấn nguy hiểm." },
+      { t: "Mua tín chỉ carbon để 'trung hòa' thay vì giảm thực — rủi ro greenwashing", correct: true,  e: "Bù trừ (offset) trước khi giảm thực là cờ đỏ greenwashing, đặc biệt khi buyer EU ngày càng siết tuyên bố trung hòa carbon." },
+      { t: "Chứng nhận hữu cơ khi buyer EU cần DDS truy xuất nguồn gốc, không phải organic", correct: true,  e: "Nhầm loại chứng nhận: EUDR đòi <b>Due Diligence Statement + tọa độ GPS</b>, không phải nhãn hữu cơ. Organic không thay thế được tuân thủ EUDR." },
+      { t: "Không tính phát thải Phạm vi 3 từ vận chuyển quốc tế", correct: false, e: "Đây là <b>nhiễu</b>. Vận chuyển quốc tế không phải trọng yếu hàng đầu của cà phê XK — EUDR và sinh kế nông hộ mới là. Thêm việc này lúc này là lạc trọng tâm." },
+      { t: "Không đề xuất DN tự xây vùng nguyên liệu khép kín ngay lập tức", correct: false, e: "Đây là <b>bẫy</b>. Xây vùng nguyên liệu khép kín tốn vốn khổng lồ, không khả thi cho DNVVN trong ngắn hạn. Không đề xuất điều này KHÔNG phải lỗi — đề xuất nó mới là sai." }
+    ]
+  },
+  {
+    industry: "THÉP",
+    title: "Tình huống 3 — DN thép lò BOF",
+    advice: "DN thép dùng lò BOF, xuất 40% sang EU. Tư vấn viên đề xuất: làm một báo cáo bền vững thật chỉn chu theo GRI để nhà đầu tư yên tâm; kiểm kê GHG nội bộ để biết con số; CBAM thì đến 2034 mới áp dụng đầy đủ nên chưa cần gấp, ưu tiên xử lý các việc ESG khác trước.",
+    options: [
+      { t: "'CBAM đến 2034 mới gấp' — sai nặng về timing tài chính", correct: true,  e: "CBAM <b>thu phí thật từ 1/1/2026</b>, giá Q1/2026 = €75,36/tấn CO₂. Miễn phí giảm dần 97,5% (2026) → 0% (2034). Chi phí đã phát sinh NGAY, không phải 2034." },
+      { t: "Làm báo cáo GRI chỉn chu khi vấn đề sống còn là công nghệ lò BOF khóa phát thải cao", correct: true,  e: "Trọng yếu thép = <b>cường độ carbon ở lò</b>. Thép VN ~2,51 tCO₂/tấn (cao hơn EU ~24%) → +70-80 USD/tấn chi phí CBAM. Báo cáo đẹp không giải quyết được nút thắt công nghệ." },
+      { t: "Kiểm kê GHG nội bộ mà không gắn vào quyết định đầu tư công nghệ lò (Capex)", correct: true,  e: "Kiểm kê chỉ có giá trị khi dẫn tới quyết định: chuyển BOF→EAF, hay đàm phán chia sẻ chi phí CBAM với buyer. Kiểm kê 'để biết con số' là điểm mù kinh điển." },
+      { t: "Không ưu tiên xác minh phát thải độc lập (ISO 14064-3) cho hồ sơ CBAM", correct: true,  e: "CBAM definitive cần dữ liệu phát thải <b>được xác minh độc lập</b>; thiếu thì chịu giá trị mặc định (default) cao hơn nhiều. Đây là việc gấp, không phải 'để sau'." },
+      { t: "Không lập kế hoạch chuyển đổi sang thị trường ngoài EU", correct: false, e: "Đây là <b>nhiễu</b>. Đa dạng thị trường là chiến lược kinh doanh, không phải lỗi trọng yếu ESG của bản tư vấn này. Đừng chọn." },
+      { t: "Không đề cập tín chỉ carbon rừng để bù trừ phát thải thép", correct: false, e: "Đây là <b>bẫy</b>. Bù trừ bằng tín chỉ rừng cho phát thải công nghiệp thép chính là greenwashing — KHÔNG đề cập nó là đúng, đề xuất nó mới là sai." }
+    ]
+  },
+  {
+    industry: "LOGISTICS",
+    title: "Tình huống 4 — DN logistics 80 xe tải",
+    advice: "DN logistics 80 xe tải, khách hàng B2B gồm vài tập đoàn FDI lớn. Tư vấn viên đề xuất: DN dịch vụ vận tải nên báo cáo phát thải văn phòng và kho bãi; cân nhắc mua 2-3 xe điện làm hình ảnh; còn phát thải đội xe dầu DO thì 'khó đo, để giai đoạn sau'.",
+    options: [
+      { t: "Báo cáo phát thải văn phòng/kho khi trọng yếu là phát thải đội xe vận hành", correct: true,  e: "Trọng yếu logistics = <b>Phạm vi 1 đội xe (dầu DO)</b>. Văn phòng/kho là phần nhỏ. Báo cáo sai chỗ = né đúng vấn đề khách hàng quan tâm." },
+      { t: "Để phát thải đội xe 'khó đo, để sau' trong khi đó chính là Phạm vi 3 của khách FDI", correct: true,  e: "Logistics là <b>Phạm vi 3 của khách hàng</b> — mắt xích lộ nhất trong chuỗi của họ. Khách FDI lớn (Samsung, Unilever...) đưa vào KPI; không đo được = mất hợp đồng B2B." },
+      { t: "Mua 2-3 xe điện 'làm hình ảnh' thay vì tối ưu tuyến & tải trọng trước", correct: true,  e: "Mua vài xe điện làm hình ảnh là <b>tokenism</b>, ROI thấp. Tối ưu tuyến/tải trọng/nhiên liệu cho 80 xe hiện hữu mới là đòn bẩy giảm phát thải lớn nhất." },
+      { t: "Không đo phát thải theo chuẩn GLEC mà khách B2B đang yêu cầu", correct: true,  e: "GLEC Framework là chuẩn de facto khách B2B đòi cho phát thải vận chuyển. Không đề cập GLEC là bỏ sót đúng thứ khách cần." },
+      { t: "Không đề xuất chuyển toàn bộ 80 xe sang điện ngay trong năm", correct: false, e: "Đây là <b>bẫy</b>. Chuyển 80 xe sang điện ngay là bất khả thi tài chính cho DNVVN. KHÔNG đề xuất điều này là đúng — đề xuất nó mới là sai." },
+      { t: "Không lập báo cáo phát triển bền vững riêng theo chuẩn quốc tế", correct: false, e: "Đây là <b>nhiễu</b>. DN logistics 80 xe chưa cần báo cáo PTBV riêng chuẩn quốc tế — cần đo đúng phát thải đội xe trước. Chọn cái này là lạc trọng tâm." }
+    ]
+  }
+];
+
+function scoreColorRank(score, maxScore){
+  const pct = score / maxScore;
+  if (pct >= 0.85) return "Bậc thầy soi lỗi — tư vấn của bạn khó ai cãi.";
+  if (pct >= 0.65) return "Con mắt nghề tốt — vẫn còn vài điểm mù.";
+  if (pct >= 0.40) return "Tạm ổn — nhưng khách hàng thật sẽ không tha những lỗi vừa rồi.";
+  if (pct >= 0.15) return "Cần soi kỹ hơn — đây đúng là lý do có buổi hôm nay.";
+  return "Điểm mù còn nhiều — tin tốt: giờ bạn đã thấy chúng.";
+}
+
+function computeRoundScore(scenario, selectedIdx){
+  let gain = 0, loss = 0;
+  scenario.options.forEach((o, i) => {
+    if (selectedIdx.includes(i)) {
+      if (o.correct) gain += PT_CORRECT;
+      else loss += PT_WRONG; // PT_WRONG = -7
+    }
+  });
+  return { gain, loss, net: gain + loss };
+}
+
+function formatDateTime(d){
+  const pad = n => String(n).padStart(2, '0');
+  return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function Intro({ onStart }) {
+  const [name, setName] = useState("");
+  const trimmed = name.trim();
+  const valid = trimmed.length >= 2 && trimmed.length <= 28;
+
+  function submit(e) {
+    if (e) e.preventDefault();
+    if (valid) onStart(trimmed);
+  }
+
+  return (
+    <div className="fade-in">
+      <div className="intro-hero">
+        <div className="intro-eyebrow">MCG · ESG Training</div>
+        <h1 className="intro-title">Soi Lỗi Tư Vấn</h1>
+        <p className="intro-tagline">4 bản tư vấn nghe rất hợp lý. Nhiệm vụ: tìm hết chỗ sai.</p>
+      </div>
+
+      <div className="rules-box">
+        <h3>Luật chơi</h3>
+        <ul>
+          <li><span className="plus">+10 điểm</span> cho mỗi ô lỗi thật bạn chọn đúng.</li>
+          <li><span className="minus">−7 điểm</span> cho mỗi ô nhiễu/bẫy bạn chọn nhầm.</li>
+          <li>Sau mỗi màn có giải thích đáp án ngay.</li>
+        </ul>
+      </div>
+
+      <form onSubmit={submit}>
+        <div className="name-input-wrap">
+          <label htmlFor="player-name">Tên của bạn</label>
+          <input
+            id="player-name"
+            className="name-input"
+            type="text"
+            value={name}
+            onChange={(e)=>setName(e.target.value.slice(0,28))}
+            placeholder="Nhập tên thật của bạn"
+            autoComplete="off"
+            maxLength={28}
+          />
+        </div>
+        <button type="submit" className="btn-primary" disabled={!valid}>
+          Bắt đầu soi lỗi →
+        </button>
+      </form>
+    </div>
+  );
+}
+
+function Round({ idx, scenario, totalScore, onComplete }) {
+  const [selected, setSelected] = useState([]);
+  const [revealed, setRevealed] = useState(false);
+
+  const toggle = (i) => {
+    if (revealed) return;
+    setSelected(prev => prev.includes(i) ? prev.filter(x=>x!==i) : [...prev, i]);
+  };
+
+  const round = useMemo(()=>computeRoundScore(scenario, selected), [scenario, selected, revealed]);
+
+  function submit() {
+    if (selected.length === 0) return;
+    setRevealed(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function next() {
+    onComplete({ selected, gain: round.gain, loss: round.loss, net: round.net });
+  }
+
+  const isLast = idx === SCENARIOS.length - 1;
+
+  return (
+    <div className="fade-in" key={idx}>
+      <div className="round-header">
+        <div className="dots" aria-label={`Màn ${idx+1} / ${SCENARIOS.length}`}>
+          {SCENARIOS.map((_, i) => (
+            <span key={i} className={"dot " + (i < idx ? "done" : i === idx ? "active" : "")}></span>
+          ))}
+        </div>
+        <div className="score-pill">{totalScore >= 0 ? `+${totalScore}` : totalScore} điểm</div>
+      </div>
+
+      <div className="industry-tag">{scenario.industry}</div>
+      <h2 className="round-title">{scenario.title}</h2>
+
+      <div className="advice-box">
+        <span className="quote-mark">“</span>
+        <span className="advice-label">Bản tư vấn</span>
+        <div className="advice-body">{scenario.advice}</div>
+      </div>
+
+      <p className="instruction">Chọn HẾT các ô bạn cho là lỗi sai. Chọn đúng +10, chọn nhầm −7.</p>
+
+      <div className="options-list">
+        {scenario.options.map((o, i) => {
+          const isSel = selected.includes(i);
+          let cls = "option";
+          let tag = null;
+          if (revealed) {
+            cls += " locked";
+            if (isSel && o.correct) { cls += " reveal-correct"; tag = <span className="tag tag-plus">+10</span>; }
+            else if (isSel && !o.correct) { cls += " reveal-wrong"; tag = <span className="tag tag-minus">−7</span>; }
+            else if (!isSel && o.correct) { cls += " reveal-missed"; tag = <span className="tag tag-missed">bỏ sót</span>; }
+            else { cls += " reveal-neutral"; }
+          } else if (isSel) {
+            cls += " selected";
+          }
+          return (
+            <div key={i} className={cls} onClick={()=>toggle(i)} role="button" tabIndex={revealed ? -1 : 0}
+              onKeyDown={(e)=>{ if (!revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); toggle(i); } }}>
+              <div className="checkbox"><span className="checkbox-tick"></span></div>
+              <div className="option-body">
+                <div className="option-row">
+                  <div className="option-text">{o.t}</div>
+                  {tag}
+                </div>
+                {revealed && (
+                  <div className="explanation" dangerouslySetInnerHTML={{ __html: o.e }} />
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {!revealed && (
+        <div className="submit-wrap">
+          <button className="btn-primary" onClick={submit} disabled={selected.length === 0}>
+            Nộp đáp án (đã chọn {selected.length})
+          </button>
+        </div>
+      )}
+
+      {revealed && (
+        <>
+          <div className="round-summary">
+            <div className="round-summary-label">Điểm màn này</div>
+            <div className="round-summary-deltas">
+              <span className="pos">+{round.gain}</span>
+              <span className="sep">/</span>
+              <span className="neg">{round.loss}</span>
+            </div>
+            <div className="round-summary-net">
+              Tổng màn: {round.net >= 0 ? `+${round.net}` : round.net} điểm
+            </div>
+          </div>
+          <button className="btn-primary" onClick={next}>
+            {isLast ? "Xem kết quả →" : "Màn tiếp theo →"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Result({ playerName, roundResults, onRestart }) {
+  const maxScore = SCENARIOS.reduce((sum, s) => sum + s.options.filter(o=>o.correct).length, 0) * PT_CORRECT;
+  const total = roundResults.reduce((s, r) => s + r.net, 0);
+  const pct = Math.round((total / maxScore) * 100);
+  const comment = scoreColorRank(total, maxScore);
+  const dateStr = useMemo(()=>formatDateTime(new Date()), []);
+
+  return (
+    <div className="result-wrap fade-in">
+      <div className="result-card">
+        <div className="result-eyebrow">Kết quả</div>
+        <div className="result-game-name">Soi Lỗi Tư Vấn</div>
+
+        <h2 className="result-player">{playerName}</h2>
+        <div className="result-date">{dateStr}</div>
+
+        <div className="result-score">
+          <div className="score-big">{total >= 0 ? `+${total}` : total}</div>
+          <div className="score-meta">
+            / tối đa {maxScore} điểm · <span className="pct">{pct}%</span>
+          </div>
+        </div>
+
+        <p className="score-comment">{comment}</p>
+
+        <div className="breakdown">
+          {SCENARIOS.map((s, i) => {
+            const r = roundResults[i];
+            const cls = r.net > 0 ? "pos" : r.net < 0 ? "neg" : "zero";
+            const label = r.net > 0 ? `+${r.net}` : `${r.net}`;
+            return (
+              <div className="breakdown-row" key={i}>
+                <div className="breakdown-label">
+                  <span className="num">Màn {i+1}</span>
+                  <span className="industry">· {s.industry}</span>
+                </div>
+                <div className={"breakdown-delta " + cls}>{label}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="result-footer">
+          Chương trình nâng cao năng lực Tư vấn viên PTBV · MCG
+        </div>
+      </div>
+
+      <div className="capture-cta">
+        📸 Chụp màn hình khung trên và gửi cho giảng viên
+      </div>
+
+      <button className="btn-secondary" onClick={onRestart}>Chơi lại</button>
+    </div>
+  );
+}
+
+function App() {
+  const [phase, setPhase] = useState("intro"); // intro | round | result
+  const [playerName, setPlayerName] = useState("");
+  const [roundIdx, setRoundIdx] = useState(0);
+  const [roundResults, setRoundResults] = useState([]);
+
+  const totalScore = roundResults.reduce((s,r)=>s+r.net, 0);
+
+  function start(name) {
+    setPlayerName(name);
+    setRoundIdx(0);
+    setRoundResults([]);
+    setPhase("round");
+  }
+
+  function completeRound(result) {
+    const next = [...roundResults, result];
+    setRoundResults(next);
+    if (roundIdx + 1 >= SCENARIOS.length) {
+      setPhase("result");
+    } else {
+      setRoundIdx(roundIdx + 1);
+    }
+  }
+
+  function restart() {
+    setPhase("intro");
+    setPlayerName("");
+    setRoundIdx(0);
+    setRoundResults([]);
+  }
+
+  return (
+    <div className="app">
+      {phase === "intro" && <Intro onStart={start} />}
+      {phase === "round" && (
+        <Round
+          key={roundIdx}
+          idx={roundIdx}
+          scenario={SCENARIOS[roundIdx]}
+          totalScore={totalScore}
+          onComplete={completeRound}
+        />
+      )}
+      {phase === "result" && (
+        <Result playerName={playerName} roundResults={roundResults} onRestart={restart} />
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
